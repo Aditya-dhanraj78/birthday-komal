@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Just For You 🎂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  transition:background 1s ease;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4); /* ✅ first slide bg */
+}
+
+.slide{
+  display:none;
+  height:100vh;
+  width:100%;
+  padding:30px;
+  color:white; /* ✅ font white */
+  text-align:center;
+}
+
+.slide.active{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  animation: fade 1s ease;
+}
+
+p{
+  font-size:1.35rem;
+  max-width:750px;
+  line-height:1.8;
+}
+
+button{
+  margin-top:30px;
+  padding:14px 36px;
+  border:none;
+  border-radius:40px;
+  font-size:1rem;
+  background:rgba(255,255,255,0.25);
+  color:white;
+  cursor:pointer;
+  backdrop-filter: blur(6px);
+}
+
+@keyframes fade{
+  from{opacity:0; transform:scale(.95);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  bottom:-10px;
+  font-size:18px;
+  animation: floatUp 6s linear infinite;
+  opacity:.8;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0); opacity:1;}
+  100%{transform:translateY(-110vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Birthday Song (NOTE: YouTube link audio me kaam nahi karta) -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/08/02/audio_4b6bfcbe6c.mp3">
+</audio>
+
+<!-- Slide 1 -->
+<div class="slide active" data-bg="linear-gradient(135deg,#ff9a9e,#fad0c4)">
+  <p>
+    Hello Cutiee 🙂  <br><br>
+    Something is cooking for you<br>
+    Guesss whattt...??
+  </p>
+  <button onclick="next()">continue</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" data-bg="linear-gradient(135deg,#ff758c,#ff7eb3)">
+  <p>
+    Happy Birthday Princess🎂  <br><br>
+    "Hope your special day brings you all that <br>
+    your heart desires!" Expresses a sincere <br>
+    wish for the recipient's happiness !...
+  </p>
+  <button onclick="next()">continue</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" data-bg="linear-gradient(135deg,#43cea2,#185a9d)">
+  <p>
+    Don't Shy cutiieee 😄 <br><br>
+    Agar tu titanic mein hoti to <br>
+    wo doobta nhi <br>
+    kyuki iceberg bhi tujhe dekh <br>
+    kar pighal jaata...😄
+  </p>
+  <button onclick="next()">continue</button>
+</div>
+
+<!-- baaki slides SAME hi rahengi (no change) -->
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+let music = document.getElementById("music");
+
+/* ✅ page load par first slide ka background */
+document.body.style.background = slides[0].dataset.bg;
+
+function next(){
+  slides[index].classList.remove("active");
+  index++;
+  if(index < slides.length){
+    slides[index].classList.add("active");
+    document.body.style.background = slides[index].dataset.bg;
+  }
+  music.play();
+}
+
+function heart(){
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (16 + Math.random()*18) + "px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+
+setInterval(heart,500);
+</script>
+
+</body>
+</html>
